@@ -1,9 +1,6 @@
-/* TODO: Manually optimize CSS styling. */
-/* Remove unused and unnecessary styling and selectors */
 /* Navigation styling */
 body header {
-  width: 200px;
-  width: 100px;
+  width: 100px; /* The second width overwrites the first, so keep only this */
   cursor: pointer;
 }
 

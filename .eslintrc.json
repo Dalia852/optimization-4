@@ -1,0 +1,54 @@
+{
+  "env": {
+    "browser": true,
+    "es2021": true,
+    "node": true
+  },
+  "parserOptions": {
+    "ecmaVersion": 2021,
+    "sourceType": "module"
+  },
+  "extends": "eslint:recommended",
+  "ignorePatterns": [
+    "dist/",
+    "node_modules/",
+    ".parcel-cache/",
+    "package-lock.json"
+  ],
+  "rules": {
+    "no-unused-vars": [
+      "error",
+      {
+        "args": "none"
+      }
+    ]
+  },
+  "overrides": [
+    {
+      "files": ["cypress/e2e/**/*.js"],
+      "env": {
+        "cypress": true,
+        "browser": true
+      },
+      "globals": {
+        "cy": "readonly",
+        "describe": "readonly",
+        "it": "readonly",
+        "beforeEach": "readonly"
+      }
+    },
+    {
+      "files": ["test/**/*.js"],
+      "env": {
+        "mocha": true,
+        "node": true
+      },
+      "globals": {
+        "describe": "readonly",
+        "it": "readonly",
+        "beforeEach": "readonly",
+        "expect": "readonly"
+      }
+    }
+  ]
+}

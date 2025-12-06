@@ -1,20 +1,32 @@
-//TODO
-//Note: You will not be able to run parcel without first fixing these errors
-//Note: Complete TODO in utilityRenderFunctions.js first. 
-// Check for ESLint errors and format with Prettier.
 // This function is responsible for shuffling the flashcards.
-// While the function is mostly correct, there are some errors.
-// Use ESLint to identify the errors and Prettier to format the code.
+// Uses Fisher-Yates shuffle algorithm
 const shuffle = (cards) => {
-  var current = cards.length
-  var newCardsArray = [...cards
-  while (current != 0) {
-    le randomIndex = Math.floor(Math.random() * current)
-    current--
-
-    [newCardsArray[current], newCardsArray[randomIndex]] = [newCardsArray[randomIndex],newCardsArray[current],]
+  // Handle invalid inputs - null/undefined
+  if (!cards) {
+    throw new Error('Cards array is required');
   }
-  return newCardsArray
-}
 
-export { shuffle }
+  // Handle invalid inputs - not an array
+  if (!Array.isArray(cards)) {
+    throw new TypeError('Cards must be an array');
+  }
+
+  // Create a copy to avoid mutating original array
+  const newCardsArray = [...cards];
+  let current = newCardsArray.length;
+
+  while (current !== 0) {
+    const randomIndex = Math.floor(Math.random() * current);
+    current -= 1;
+
+    // Fisher-Yates shuffle swap
+    [newCardsArray[current], newCardsArray[randomIndex]] = [
+      newCardsArray[randomIndex],
+      newCardsArray[current],
+    ];
+  }
+
+  return newCardsArray;
+};
+
+export { shuffle };

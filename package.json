@@ -1,0 +1,40 @@
+{
+  "name": "udacity-starter",
+  "version": "1.0.0",
+  "description": "In this Project Students will optimize and test a front-end web application called Study Night, a flashcard tool. Using the skills gained throughout this course, they will create tests to ensure product quality, install and configure necessary project dependencies, and optimize and automate the application tasks.",
+  "type": "module",
+  "scripts": {
+    "start": "parcel starter/index.html",
+    "test": "mocha test/shuffle.js",
+    "lint": "eslint . --ignore-pattern dist/ --ignore-pattern node_modules/ --ignore-pattern .parcel-cache/ --ignore-pattern package-lock.json",
+    "format": "prettier --write .",
+    "gulp": "gulp",
+    "cypress": "cypress run"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/udacity/nd0011-c4-starter.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/udacity/nd0011-c4-starter/issues"
+  },
+  "homepage": "https://github.com/udacity/nd0011-c4-starter#readme",
+  "devDependencies": {
+    "@eslint/css": "^0.14.1",
+    "@eslint/js": "^9.39.1",
+    "@eslint/json": "^0.14.0",
+    "chai": "^6.2.1",
+    "cypress": "^15.7.1",
+    "eslint": "^9.39.1",
+    "globals": "^16.5.0",
+    "gulp": "^5.0.1",
+    "gulp-cli": "^3.1.0",
+    "gulp-shell": "^0.8.0",
+    "mocha": "^11.7.5",
+    "parcel": "^2.16.1",
+    "prettier": "^3.7.4"
+  }
+}
